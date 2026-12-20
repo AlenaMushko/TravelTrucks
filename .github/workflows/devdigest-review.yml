@@ -33,7 +33,7 @@ jobs:
           fi
       - name: Run DevDigest review
         if: steps.guard.outputs.installed == 'true'
-        run: node .devdigest/runner/agent-runner.mjs --agent general-reviewer --post-as pr_comment
+        run: node .devdigest/runner/agent-runner.mjs --agent security-reviewer --post-as pr_comment
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
